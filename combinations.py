@@ -1,4 +1,3 @@
-
 #  recursive function to generate permutations
 #  - generate all perms of elements from v[]
 #    ex: to print all permutations of 3 elements of vector v[] = { 1, 2, 3, 4, 5 }
@@ -57,22 +56,23 @@ def combinations(n, k):
 
 
 if __name__ == '__main__':
-    # v = [1, 2, 3, 4, 5, 6]
 
+    import string
+    # v = [1, 2, 3, 4, 5, 6]
     # n!/(n-k)!  26!/(26-4)! = 358,800
-    v = [chr(ord('A') + x) for x in range(26)]
-    print("Permutations:")
-    count = 0
-    for prm in permutations(v, 0, 4):
-        print(prm)
-        count += 1
-    print(count)
+    # v = list(string.ascii_uppercase)
+    # print("Permutations:")
+    # count = 0
+    # for prm in permutations(v, 0, 3):
+    #     print(prm)
+    #     count += 1
+    # print(count)
 
     # ---------------
     # n!/k!(n-k)!  for 4 out of 10 = 210
     # print("Combinations: 4 out of 10")
-    # count = 0
-    # for cmb in combinations(10, 4):
-    #     print(cmb)
-    #     count += 1
-    # print(count)
+    count = 0
+    for cmb in combinations(10, 4):
+        print(cmb)
+        count += 1
+    print(count)
