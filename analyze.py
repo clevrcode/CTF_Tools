@@ -68,24 +68,24 @@ def findPatterns(code, minlength):
         print(p)
     pass
 
-
-def main():
-    code = [int(ctxt[x:x+2]) for x in range(0, len(ctxt), 2)]
-    print(f"code = '{ctxt}'")
-    print(f"len(code): {len(code)}")
-    print('------')
-    print("[ ", end='')
-    for i, x in enumerate(code):
-        print("{:02d}, ".format(x), end='')
-        if ((i+1) % 32) == 0:
-            print("\n  ", end='')
-    print("]\n")
-    findPatterns(code, 3)
-
-    print('------------------------------------')
-    analyzeFrequency(code)
-    print('------------------------------------')
-
-
 if __name__ == "__main__":
+
+    def main():
+        code = [int(ctxt[x:x+2]) for x in range(0, len(ctxt), 2)]
+        print(f"code = '{ctxt}'")
+        print(f"len(code): {len(code)}")
+        print('------')
+        print("[ ", end='')
+        for i, x in enumerate(code):
+            print("{:02d}, ".format(x), end='')
+            if ((i+1) % 32) == 0:
+                print("\n  ", end='')
+        print("]\n")
+        findPatterns(code, 3)
+
+        print('------------------------------------')
+        analyzeFrequency(code)
+        print('------------------------------------')
+
+
     main()

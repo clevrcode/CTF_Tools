@@ -8,11 +8,10 @@ Algorithm :
 1. Use extended euclid algorithm to find x,y such that a*x + b*y = 1
 2. Take n = ra*by + rb*ax
 """
-from typing import Tuple
+# from typing import Tuple
 
 # Extended Euclid
-#def extended_euclid(a: int, b: int) -> Tuple[int, int]:
-def extended_euclid(a: int, b: int):
+def extended_euclid(a: int, b: int) -> tuple:
     """ Extended Euclid algorithm
     Args:
         a (int): _description_
@@ -29,12 +28,11 @@ def extended_euclid(a: int, b: int):
     k = a // b
     return (y, x - k * y)
 
-#     Explanation : 31 is the smallest number such that
-#                 (i)  When we divide it by 5, we get remainder 1
-#                 (ii) When we divide it by 7, we get remainder 3
+# Explanation : 31 is the smallest number such that
+#         (i)  When we divide it by 5, we get remainder 1
+#         (ii) When we divide it by 7, we get remainder 3
 # Uses ExtendedEuclid to find inverses
-#def chinese_remainder_theorem(n1: int, r1: int, n2: int, r2: int) -> int:
-def chinese_remainder_theorem(n1: int, r1: int, n2: int, r2: int):
+def chinese_remainder_theorem(n1: int, r1: int, n2: int, r2: int) -> int:
     """
     >>> chinese_remainder_theorem(5,1,7,3)
     31
@@ -49,8 +47,7 @@ def chinese_remainder_theorem(n1: int, r1: int, n2: int, r2: int):
 # ----------SAME SOLUTION USING InvertModulo instead ExtendedEuclid----------------
 
 # This function find the inverses of a i.e., a^(-1)
-#def invert_modulo(a: int, n: int) -> int:
-def invert_modulo(a: int, n: int):
+def invert_modulo(a: int, n: int) -> int:
     """
     >>> invert_modulo(2, 5)
     3
@@ -63,8 +60,7 @@ def invert_modulo(a: int, n: int):
     return b
 
 # Same a above using InvertingModulo
-#def chinese_remainder_theorem2(n1: int, r1: int, n2: int, r2: int) -> int:
-def chinese_remainder_theorem2(n1: int, r1: int, n2: int, r2: int):
+def chinese_remainder_theorem2(n1: int, r1: int, n2: int, r2: int) -> int:
     """
     >>> chinese_remainder_theorem2(5,1,7,3)
     31
