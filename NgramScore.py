@@ -9,8 +9,13 @@ class NgramScore:
     key_length = 0
 
     def __init__(self, ngram_file):
-        with open(ngram_file, "r") as file:
-            content = file.read().splitlines()
+        with open(ngram_file, encoding="ISO-8859-1", mode="r") as file:
+            
+            try:
+                content = file.read().splitlines()
+            except UnicodeDecodeError:
+                print("Error reading file")
+                pass
 
             first = True
             for line in content:
